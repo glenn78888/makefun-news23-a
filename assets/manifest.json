@@ -1,18 +1,30 @@
 {
-  "lead-cop31": {
-    "file": "lead-cop31.jpg",
-    "bytes": 326779
+  "lead-nvidia": {
+    "file": "lead-nvidia.jpg",
+    "bytes": 296127
   },
   "hormuz-tanker": {
     "file": "hormuz-tanker.jpg",
-    "bytes": 327465
+    "bytes": 356819
+  },
+  "us-capitol": {
+    "file": "us-capitol.jpg",
+    "bytes": 465406
+  },
+  "nepal-floods": {
+    "file": "nepal-floods.jpg",
+    "bytes": 405719
+  },
+  "madrid-court": {
+    "file": "madrid-court.jpg",
+    "bytes": 402481
+  },
+  "tajikistan": {
+    "file": "tajikistan.jpg",
+    "bytes": 386430
   },
   "perm-refinery": {
     "file": "perm-refinery.jpg",
     "bytes": 220214
-  },
-  "khartoum-dust": {
-    "file": "khartoum-dust.jpg",
-    "bytes": 206545
   }
 }

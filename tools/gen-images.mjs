@@ -5,10 +5,11 @@
 //
 //   node tools/gen-images.mjs
 //
-// Images that already exist in assets/ are left alone, so the script can be
-// re-run after adding a new entry to SPECS.
+// An illustration whose file is already in assets/ is left alone, so the
+// script can be re-run after adding an entry to SPECS without spending more
+// of the weekly image allowance.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,39 +23,60 @@ const MODEL = "image-01";
 // real people, real photographs or any lettering in the picture itself.
 const SPECS = [
   {
-    name: "lead-cop31",
+    name: "lead-nvidia",
+    file: "lead-nvidia.jpg",
     aspect_ratio: "3:4",
     prompt:
-      "Empty modern conference centre on a Mediterranean seafront at blue hour, long glass facade reflecting a deep blue dusk sky, low mountains on the horizon behind the bay, a few palm trees, wide empty plaza in front, no people anywhere, no text, no signage, no flags, no logos, documentary photojournalism, 35mm film grain, natural available light, slightly off-centre imperfect composition, muted colours",
+      "The interior of a modern data centre at night, long rows of tall server racks receding into the distance, small blue and white status lights, polished dark floor, cold air, one empty aisle, no people, no lettering, no signage, no logos, documentary photograph, 35mm film grain, natural low light, imperfect off-centre composition",
   },
   {
     name: "hormuz-tanker",
+    file: "hormuz-tanker.jpg",
     aspect_ratio: "16:9",
     prompt:
-      "A large crude oil tanker moving slowly through a narrow sea strait at dusk, dark wake trailing across the water, hazy orange and grey sky, distant rocky headlands on both sides, no people on deck, no flags, no text, no logos, long lens documentary photograph, 35mm film grain, natural low light, imperfect asymmetric framing",
+      "A large ocean-going crude oil tanker seen broadside on open sea at dusk, long flat tank deck, white superstructure and funnel at the stern, dark hull, a long wake trailing behind, distant low headland on the horizon, warm hazy sky, no people on deck, no flags, no lettering, no logos, long lens documentary photograph, 35mm film grain, natural light",
   },
   {
+    name: "us-capitol",
+    file: "us-capitol.jpg",
+    aspect_ratio: "16:9",
+    prompt:
+      "The interior of an empty parliamentary debating chamber in the evening, curved rows of wooden desks and green leather seats, warm lamps above, tall windows with the last dusk light coming through, no people, no lettering, no signage, no logos, 35mm photograph, natural light, film grain, imperfect off-centre viewpoint",
+  },
+  {
+    name: "nepal-floods",
+    file: "nepal-floods.jpg",
+    aspect_ratio: "16:9",
+    prompt:
+      "A wide brown floodwater river in a Himalayan valley, muddy water washing around half-submerged houses on the bank, green terraced hillsides behind, grey overcast monsoon light, no people, no lettering, no logos, documentary photograph, 35mm film grain, natural light",
+  },
+  {
+    name: "madrid-court",
+    file: "madrid-court.jpg",
+    aspect_ratio: "16:9",
+    prompt:
+      "A grand neoclassical courthouse facade in Madrid, tall stone columns and a broad flight of steps, an empty stone plaza, bright winter morning light, no people, no lettering, no signage, no flags, no logos, documentary photograph, 35mm film grain, natural light",
+  },
+  {
+    name: "tajikistan",
+    file: "tajikistan.jpg",
+    aspect_ratio: "16:9",
+    prompt:
+      "A small Central Asian mountain town at dawn, low whitewashed houses, a mosque with a turquoise dome and a minaret, snow-capped peaks rising behind, warm first light on the walls, no people, no lettering, no logos, documentary photograph, 35mm film grain, natural light",
+  },
+  {
+    // Kept from the first draft: a refinery at night for the drone attacks on
+    // the Perm and Novoshakhtinsk refineries.
     name: "perm-refinery",
+    file: "perm-refinery.jpg",
     aspect_ratio: "16:9",
     prompt:
-      "A sprawling oil refinery at night seen from a distance, one tank farm glowing orange with fire, black smoke drifting sideways, pipe racks and a flare stack in silhouette against a cold blue night sky, no people, no text, no logos, documentary photograph, 35mm film grain, natural light, raw and gritty",
-  },
-  {
-    name: "khartoum-dust",
-    aspect_ratio: "16:9",
-    prompt:
-      "Wide view of a low-rise city on a dusty riverbank at dusk, flat ochre haze hanging in the air, drifting smoke from a distant fire, acacia trees and an empty road in the foreground, no people, no text, no logos, documentary photograph, 35mm film grain, natural light, imperfect off-balance composition",
+      "A sprawling oil refinery at night seen from a distance, one tank farm glowing orange with fire, black smoke drifting sideways, pipe racks and a flare stack in silhouette against a cold blue night sky, no people, no lettering, no logos, documentary photograph, 35mm film grain, natural light, raw and gritty",
   },
 ];
 
 function manifestPath() {
   return join(ASSETS, "manifest.json");
-}
-
-function readManifest() {
-  const p = manifestPath();
-  if (!existsSync(p)) return {};
-  return JSON.parse(readFileSync(p, "utf8"));
 }
 
 async function generate(spec, key) {
@@ -86,7 +108,7 @@ async function generate(spec, key) {
   const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
   if (!isJpeg && !isPng) throw new Error(`${spec.name}: unrecognised image format`);
 
-  const file = `${spec.name}.${isJpeg ? "jpg" : "png"}`;
+  const file = isJpeg ? spec.file.replace(/\.png$/, ".jpg") : spec.file.replace(/\.jpg$/, ".png");
   writeFileSync(join(ASSETS, file), bytes);
   return { file, bytes: bytes.length };
 }
@@ -100,12 +122,14 @@ async function main() {
   }
 
   mkdirSync(ASSETS, { recursive: true });
-  const manifest = readManifest();
+  const manifest = {};
 
   for (const spec of SPECS) {
-    const existing = manifest[spec.name];
-    if (existing && existsSync(join(ASSETS, existing.file))) {
-      console.log(`${spec.name}: already present, skipped`);
+    const existing = join(ASSETS, spec.file);
+    if (existsSync(existing)) {
+      const size = readFileSync(existing).length;
+      manifest[spec.name] = { file: spec.file, bytes: size };
+      console.log(`${spec.name}: assets/${spec.file} already present (${size} bytes), skipped`);
       continue;
     }
     const { file, bytes } = await generate(spec, key);

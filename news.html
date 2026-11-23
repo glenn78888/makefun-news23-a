@@ -110,7 +110,7 @@
     flex: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 254px);
+    grid-template-rows: repeat(3, 244px);
     gap: 10px 12px;
   }
 
@@ -125,7 +125,7 @@
   .card.lead { grid-column: span 2; flex-direction: row; }
 
   .ph {
-    height: 88px;
+    height: 84px;
     flex: none;
     background: #ded4c0;
     position: relative;
@@ -139,13 +139,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-
-  /* stand-in for an illustration that has not been generated yet */
-  .ph.pending {
-    background:
-      repeating-linear-gradient(135deg, rgba(90,78,58,.10) 0 6px, rgba(0,0,0,0) 6px 13px),
-      linear-gradient(160deg, #d8cdb6, #c3b79c);
   }
 
   .txt {
@@ -186,30 +179,68 @@
 
   .lead p { font-size: 14px; line-height: 18px; margin-top: 6px; }
 
-  /* ---------- also strip ---------- */
+  /* ---------- the market card: a data box instead of a picture ---------- */
 
-  .also {
-    margin-top: 10px;
-    height: 66px;
-    flex: none;
-    border-top: 3px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    padding: 6px 2px 4px;
+  .card.data {
+    background: #1c1913;
+    border-color: #1c1913;
+    color: #f4efe2;
+    padding: 9px 12px;
   }
 
-  .also-label {
+  .card.data .kicker { color: #d8a24a; }
+
+  .figure {
+    font-size: 38px;
+    line-height: 40px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin: 3px 0 3px;
+  }
+
+  .figure-note {
+    font-size: 12.5px;
+    line-height: 15px;
+    color: #cfc6b3;
+    border-bottom: 1px solid #4a4235;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+  }
+
+  .card.data p { color: #e4dccb; font-size: 11.5px; line-height: 14.5px; margin-top: 0; }
+
+  /* ---------- briefs ---------- */
+
+  .briefs {
+    margin-top: 6px;
+    height: 94px;
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 41px;
+    gap: 4px 14px;
+    border-top: 3px solid var(--ink);
+    padding-top: 5px;
+  }
+
+  .briefs-label {
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 1.2px;
-    color: var(--red);
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    margin-bottom: 2px;
+    color: var(--red);
+    line-height: 14px;
   }
 
-  .also-body { font-size: 12.5px; line-height: 15px; color: #2c2720; }
+  .brief-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .brief-body { font-size: 12px; line-height: 13.5px; color: #2c2720; }
 
   /* ---------- footer ---------- */
 
@@ -234,28 +265,26 @@
       <div class="paper-name">THE DAILY <span>GLOBE</span></div>
       <div class="masthead-right">
         <b>WORLD EDITION</b><br>
-        Eleven stories from one day, Monday 23 November 2026
+        Fifteen stories from one day, Monday 23 November 2026
       </div>
     </header>
 
     <div class="datebar">
       <div class="date">MONDAY 23 NOVEMBER 2026</div>
-      <div class="tag">One day &middot; Eleven stories &middot; The whole world</div>
+      <div class="tag">One day &middot; Fifteen stories &middot; The whole world</div>
     </div>
 
     <main class="grid">
 
       <article class="card lead">
-        <div class="ph" data-img="lead-cop31"></div>
+        <div class="ph" data-img="lead-nvidia"></div>
         <div class="txt">
-          <div class="kicker">Climate &middot; Antalya, T&uuml;rkiye</div>
-          <h2>COP31 closes with no deal after draft drops fossil fuels</h2>
-          <p>Turkish Environment Minister and summit president Murat Kurum closed the
-          two-week United Nations climate summit without an overarching agreement,
-          after nearly 50 hours of overtime with about 200 countries. The final text
-          did not mention fossil fuels and the European Union rejected it.
-          UN Secretary-General Ant&oacute;nio Guterres said he was
-          &ldquo;deeply disappointed&rdquo;.</p>
+          <div class="kicker">Technology &middot; Global markets</div>
+          <h2>Nvidia reinstates Jensen Huang as CEO; the shares surge 33%</h2>
+          <p>The board put Huang back in the chair ten days after he resigned on 13 November
+          over reports of extramarital affairs, saying his return &ldquo;poses no national
+          security risk&rdquo; and that an independent review would continue. The shares
+          jumped about 33%, clawing back nearly all of the fall since 8 November.</p>
         </div>
       </article>
 
@@ -263,96 +292,123 @@
         <div class="ph" data-img="hormuz-tanker"></div>
         <div class="txt">
           <div class="kicker">Middle East &middot; Strait of Hormuz</div>
-          <h2>Iran vows to use &ldquo;all available tools&rdquo; against US blockade</h2>
+          <h2>Iran vows to use &ldquo;all available tools&rdquo; against the US blockade</h2>
           <p>Tehran said it would use every tool at its disposal to break the US naval
-          blockade of the strait, where Iran keeps attacking oil tankers. President
-          Trump said US forces could sink vessels breaching it.</p>
+          blockade of the strait, where Iran keeps attacking oil tankers. President Trump
+          said US forces could sink vessels breaching it. Seven tankers have been hit
+          since 16 November.</p>
         </div>
       </article>
 
       <article class="card">
         <div class="ph" data-img="perm-refinery"></div>
         <div class="txt">
-          <div class="kicker">War in Europe &middot; Perm &amp; Kyiv region</div>
-          <h2>Ukrainian drones set a Perm refinery ablaze; 11 killed near Kyiv</h2>
-          <p>One killed and two injured in a drone strike on Russia's Perm region,
-          where fires were reported at a Lukoil refinery 1,500 km from the front.
-          A Russian attack on Dymer in the Kyiv region killed 11.</p>
+          <div class="kicker">Conflict &middot; Perm &amp; Rostov Oblast</div>
+          <h2>Ukraine hits two Russian oil refineries with a large drone attack</h2>
+          <p>Fires broke out at the Perm refinery in Perm Krai and at the Novoshakhtinsk
+          refinery in Rostov Oblast. In Perm, one person was killed and two injured,
+          the regional governor said.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="ph" data-img="khartoum-dust"></div>
+        <div class="ph" data-img="us-capitol"></div>
         <div class="txt">
-          <div class="kicker">Sudan &middot; Greater Khartoum</div>
-          <h2>Drone strikes kill at least four; a UN building is hit</h2>
-          <p>Drone attacks in Greater Khartoum and areas south of the capital killed
-          at least four people and damaged a United Nations facility. A local aid
-          group said the RSF attacked the village of Abu Qalb in West Kordofan.</p>
+          <div class="kicker">United States &middot; Washington</div>
+          <h2>Executive order puts the White House between Congress and the agencies</h2>
+          <p>The order requires the president or the White House to be consulted before
+          federal agencies release information to Congress, the latest move in a fight
+          over oversight.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="ph"></div>
+        <div class="ph" data-img="nepal-floods"></div>
         <div class="txt">
-          <div class="kicker">Markets &middot; Global</div>
-          <h2>AI rout spreads: Seoul tumbles 3.3%, oil slips to about $92</h2>
-          <p>The KOSPI fell 161.42 points, or 3.31%, to 4,708.54, its lowest close
-          since 13 January, as AI-linked shares were sold. Brent eased to about $92
-          a barrel as attacks in the Gulf limited losses.</p>
+          <div class="kicker">South Asia &middot; New Delhi and Nepal</div>
+          <h2>India pledges $1.62 billion to rebuild flood-hit Nepal</h2>
+          <p>Announced by Narendra Modi after meeting Nepal&rsquo;s prime minister Balendra
+          Shah, the package is aimed at the 26 August floods, which killed about 1,500
+          people, left more than 5,200 missing and cost $4.7 billion.</p>
+        </div>
+      </article>
+
+      <article class="card data">
+        <div class="kicker">Markets &middot; Global</div>
+        <div class="figure">KOSPI &minus;3.31%</div>
+        <div class="figure-note">to 4,708.54, its lowest close since 13 January</div>
+        <p>Seoul fell as AI-linked shares were sold. Brent eased to about $92 a barrel,
+        with attacks in the Gulf limiting losses, while US futures rebounded in a
+        relief rally.</p>
+      </article>
+
+      <article class="card">
+        <div class="ph" data-img="madrid-court"></div>
+        <div class="txt">
+          <div class="kicker">Europe &middot; Madrid</div>
+          <h2>Spain&rsquo;s top court grants amnesty to Carles Puigdemont</h2>
+          <p>Applying the 2023 amnesty law, the Supreme Court dismissed the 2017
+          independence case against the former Catalan president and closed the
+          proceedings, clearing his return from exile in Belgium.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="ph"></div>
+        <div class="ph" data-img="tajikistan"></div>
         <div class="txt">
-          <div class="kicker">Technology &middot; Bridgetown, Barbados</div>
-          <h2>UN and Barbados open AI safety summit on national capacity</h2>
-          <p>The Bridgetown Special Summit on AI Safety opened with UN Secretary-General
-          Ant&oacute;nio Guterres and Prime Minister Mia Mottley. Only six low-income
-          countries have national cyber incident response teams.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="ph"></div>
-        <div class="txt">
-          <div class="kicker">Cyber &middot; Seoul and US ports</div>
-          <h2>8,000 clients hit at Samsung Securities; ports report a surge</h2>
-          <p>Personal data of more than 8,000 Samsung Securities clients in South Korea
-          was exposed in an intrusion. The Port of Corpus Christi, handling 2.3 million
-          barrels of crude a day, reports thousands of daily attack attempts.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="ph"></div>
-        <div class="txt">
-          <div class="kicker">Colombia &middot; Choc&oacute;</div>
-          <h2>Malaria cases surge in quake-stricken Choc&oacute;</h2>
-          <p>Save the Children warned that children in the Choc&oacute; region, hit by
-          August's earthquake, face a second emergency as malaria cases rise and
-          floodwater spreads the disease.</p>
+          <div class="kicker">Central Asia &middot; Dushanbe</div>
+          <h2>Tajikistan leaves the International Criminal Court</h2>
+          <p>The notification to the UN was filed on the day President Putin visited
+          Dushanbe, making Tajikistan the fourth country to quit the ICC after US
+          pressure. The exit takes effect on 20 November 2027.</p>
         </div>
       </article>
 
     </main>
 
-    <div class="also">
+    <div class="briefs">
+      <div class="briefs-label">Also on<br>23 November</div>
+
       <div>
-        <div class="also-label">Libya</div>
-        <div class="also-body">Eastern Libya asks the UN to probe drone attacks on
-        Russian and Maltese vessels near Benghazi.</div>
+        <div class="brief-label">Latin America</div>
+        <div class="brief-body">Brazil&rsquo;s central bank chief warns on spending and
+        inflation.</div>
       </div>
+
       <div>
-        <div class="also-label">Obituary</div>
-        <div class="also-body">Italian jeweller Paolo Bulgari, who made pieces for
-        Princess Diana, dies at 89 in Rome.</div>
+        <div class="brief-label">Cyber &middot; Seoul</div>
+        <div class="brief-body">An intrusion at Samsung Securities exposed 8,241
+        clients&rsquo; data.</div>
       </div>
+
       <div>
-        <div class="also-label">Football</div>
-        <div class="also-body">Simeone passes Aragon&eacute;s with a 345th La Liga win
-        as Atl&eacute;tico Madrid beat Getafe 3-0.</div>
+        <div class="brief-label">Pacific</div>
+        <div class="brief-body">El Ni&ntilde;o lifts cyclone risk; an M6.5 quake hits the
+        Vanuatu region.</div>
+      </div>
+
+      <div>
+        <div class="brief-label">Caribbean</div>
+        <div class="brief-body">The UN and Barbados open the Bridgetown AI Safety
+        Summit.</div>
+      </div>
+
+      <div>
+        <div class="brief-label">Africa &middot; Benghazi</div>
+        <div class="brief-body">Libya files a UN complaint over drone attacks on ships
+        at Benghazi.</div>
+      </div>
+
+      <div>
+        <div class="brief-label">Football &middot; Spain</div>
+        <div class="brief-body">Simeone&rsquo;s 345th La Liga win passes Aragon&eacute;s;
+        Atl&eacute;tico win 3-0.</div>
+      </div>
+
+      <div>
+        <div class="brief-label">Europe</div>
+        <div class="brief-body">Some 450 German and Danish schools get bomb threats;
+        no real danger.</div>
       </div>
     </div>
 

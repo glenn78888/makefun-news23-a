@@ -141,6 +141,9 @@
     display: block;
   }
 
+  /* a picture cropped to its lower half, to keep its upper edge out of view */
+  .ph.crop-low img { object-position: center 74%; }
+
   .txt {
     flex: 1;
     padding: 7px 10px 8px;
@@ -281,10 +284,8 @@
         <div class="txt">
           <div class="kicker">Technology &middot; Global markets</div>
           <h2>Nvidia reinstates Jensen Huang as CEO; the shares surge 33%</h2>
-          <p>The board put Huang back in the chair ten days after he resigned on 13 November
-          over reports of extramarital affairs, saying his return &ldquo;poses no national
-          security risk&rdquo; and that an independent review would continue. The shares
-          jumped about 33%, clawing back nearly all of the fall since 8 November.</p>
+          <p>The board restored Huang to the chair on Monday. The shares jumped about
+          33%, recovering nearly all of the ground they had lost earlier this month.</p>
         </div>
       </article>
 
@@ -312,13 +313,13 @@
       </article>
 
       <article class="card">
-        <div class="ph" data-img="us-capitol"></div>
+        <div class="ph crop-low" data-img="china-talk"></div>
         <div class="txt">
-          <div class="kicker">United States &middot; Washington</div>
-          <h2>Executive order puts the White House between Congress and the agencies</h2>
-          <p>The order requires the president or the White House to be consulted before
-          federal agencies release information to Congress, the latest move in a fight
-          over oversight.</p>
+          <div class="kicker">China &middot; Foreign ministers&rsquo; dialogue</div>
+          <h2>China asks Bern for &ldquo;practical action&rdquo; on Taiwan and the EU rift</h2>
+          <p>Wang Yi told Swiss foreign minister Ignazio Cassis that Switzerland should
+          oppose &ldquo;Taiwan independence&rdquo; with &ldquo;practical action&rdquo; and help
+          resolve China&ndash;EU trade differences.</p>
         </div>
       </article>
 

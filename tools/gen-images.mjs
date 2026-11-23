@@ -37,11 +37,11 @@ const SPECS = [
       "A large ocean-going crude oil tanker seen broadside on open sea at dusk, long flat tank deck, white superstructure and funnel at the stern, dark hull, a long wake trailing behind, distant low headland on the horizon, warm hazy sky, no people on deck, no flags, no lettering, no logos, long lens documentary photograph, 35mm film grain, natural light",
   },
   {
-    name: "us-capitol",
-    file: "us-capitol.jpg",
+    name: "china-talk",
+    file: "china-talk.jpg",
     aspect_ratio: "16:9",
     prompt:
-      "The interior of an empty parliamentary debating chamber in the evening, curved rows of wooden desks and green leather seats, warm lamps above, tall windows with the last dusk light coming through, no people, no lettering, no signage, no logos, 35mm photograph, natural light, film grain, imperfect off-centre viewpoint",
+      "A formal government meeting room in the late afternoon, a long polished wooden conference table with empty high-backed chairs, tall windows with pale winter daylight, plain walls, no people, no flags, no banners, no lettering, no logos, 35mm photograph, natural light, film grain, imperfect off-centre viewpoint",
   },
   {
     name: "nepal-floods",

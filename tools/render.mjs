@@ -44,15 +44,15 @@ function loadManifest() {
 /** Puts an <img> into every .ph box that names an illustration we have. */
 function inlineIllustrations(html, manifest) {
   return html.replace(
-    /<div class="ph" data-img="([^"]+)"><\/div>/g,
-    (_match, name) => {
+    /<div class="([^"]*)" data-img="([^"]+)"><\/div>/g,
+    (_match, classes, name) => {
       const entry = manifest[name];
       if (!entry || !existsSync(join(ASSETS, entry.file))) {
-        return '<div class="ph pending"></div>';
+        return `<div class="${classes} pending"></div>`;
       }
       const bytes = readFileSync(join(ASSETS, entry.file));
       const mime = entry.file.endsWith(".png") ? "image/png" : "image/jpeg";
-      return `<div class="ph"><img src="data:${mime};base64,${bytes.toString("base64")}" alt=""></div>`;
+      return `<div class="${classes}"><img src="data:${mime};base64,${bytes.toString("base64")}" alt=""></div>`;
     },
   );
 }

@@ -1,0 +1,7 @@
+out/
+out2/
+build/
+.chrome-profile/
+node_modules/
+*.tar.gz
+.DS_Store

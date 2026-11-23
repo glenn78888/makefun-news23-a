@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Daily Globe — Monday 23 November 2026</title>
+<style>
+  :root {
+    --paper: #f1ebdd;
+    --panel: #fbf7ee;
+    --ink: #16130f;
+    --red: #9d1c17;
+    --muted: #5d5449;
+    --rule: #c9bfa9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 1024px;
+    height: 1024px;
+    padding: 14px 24px 10px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(0,0,0,.03), transparent 50%),
+      radial-gradient(circle at 88% 82%, rgba(0,0,0,.035), transparent 50%),
+      var(--paper);
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    height: 52px;
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 4px double var(--ink);
+    padding-bottom: 5px;
+  }
+
+  .paper-name {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    line-height: .95;
+    white-space: nowrap;
+  }
+
+  .paper-name span { color: var(--red); }
+
+  .masthead-right {
+    text-align: right;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--muted);
+    letter-spacing: .3px;
+  }
+
+  .masthead-right b { color: var(--ink); letter-spacing: 1.4px; }
+
+  /* ---------- date bar ---------- */
+
+  .datebar {
+    margin-top: 8px;
+    height: 46px;
+    flex: none;
+    background: var(--ink);
+    color: #f6f1e4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .datebar .date {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .datebar .tag {
+    font-size: 12.5px;
+    letter-spacing: 1.6px;
+    color: #cbbb9c;
+    border-left: 1px solid #5a5142;
+    padding-left: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---------- story grid ---------- */
+
+  .grid {
+    margin-top: 10px;
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 254px);
+    gap: 10px 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .card.lead { grid-column: span 2; flex-direction: row; }
+
+  .ph {
+    height: 88px;
+    flex: none;
+    background: #ded4c0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card.lead .ph { height: auto; width: 280px; flex: none; }
+
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* stand-in for an illustration that has not been generated yet */
+  .ph.pending {
+    background:
+      repeating-linear-gradient(135deg, rgba(90,78,58,.10) 0 6px, rgba(0,0,0,0) 6px 13px),
+      linear-gradient(160deg, #d8cdb6, #c3b79c);
+  }
+
+  .txt {
+    flex: 1;
+    padding: 7px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .lead .kicker { font-size: 11.5px; letter-spacing: 1.5px; }
+
+  h2 {
+    font-size: 18.5px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+
+  .lead h2 { font-size: 27px; line-height: 29px; }
+
+  p {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 14.5px;
+    color: #3a342b;
+  }
+
+  .lead p { font-size: 14px; line-height: 18px; margin-top: 6px; }
+
+  /* ---------- also strip ---------- */
+
+  .also {
+    margin-top: 10px;
+    height: 66px;
+    flex: none;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 6px 2px 4px;
+  }
+
+  .also-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .also-body { font-size: 12.5px; line-height: 15px; color: #2c2720; }
+
+  /* ---------- footer ---------- */
+
+  .foot {
+    margin-top: 6px;
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: .4px;
+    color: var(--muted);
+  }
+
+  .foot .mark { font-weight: 700; color: var(--ink); letter-spacing: 1.6px; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="masthead">
+      <div class="paper-name">THE DAILY <span>GLOBE</span></div>
+      <div class="masthead-right">
+        <b>WORLD EDITION</b><br>
+        Eleven stories from one day, Monday 23 November 2026
+      </div>
+    </header>
+
+    <div class="datebar">
+      <div class="date">MONDAY 23 NOVEMBER 2026</div>
+      <div class="tag">One day &middot; Eleven stories &middot; The whole world</div>
+    </div>
+
+    <main class="grid">
+
+      <article class="card lead">
+        <div class="ph" data-img="lead-cop31"></div>
+        <div class="txt">
+          <div class="kicker">Climate &middot; Antalya, T&uuml;rkiye</div>
+          <h2>COP31 closes with no deal after draft drops fossil fuels</h2>
+          <p>Turkish Environment Minister and summit president Murat Kurum closed the
+          two-week United Nations climate summit without an overarching agreement,
+          after nearly 50 hours of overtime with about 200 countries. The final text
+          did not mention fossil fuels and the European Union rejected it.
+          UN Secretary-General Ant&oacute;nio Guterres said he was
+          &ldquo;deeply disappointed&rdquo;.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph" data-img="hormuz-tanker"></div>
+        <div class="txt">
+          <div class="kicker">Middle East &middot; Strait of Hormuz</div>
+          <h2>Iran vows to use &ldquo;all available tools&rdquo; against US blockade</h2>
+          <p>Tehran said it would use every tool at its disposal to break the US naval
+          blockade of the strait, where Iran keeps attacking oil tankers. President
+          Trump said US forces could sink vessels breaching it.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph" data-img="perm-refinery"></div>
+        <div class="txt">
+          <div class="kicker">War in Europe &middot; Perm &amp; Kyiv region</div>
+          <h2>Ukrainian drones set a Perm refinery ablaze; 11 killed near Kyiv</h2>
+          <p>One killed and two injured in a drone strike on Russia's Perm region,
+          where fires were reported at a Lukoil refinery 1,500 km from the front.
+          A Russian attack on Dymer in the Kyiv region killed 11.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph" data-img="khartoum-dust"></div>
+        <div class="txt">
+          <div class="kicker">Sudan &middot; Greater Khartoum</div>
+          <h2>Drone strikes kill at least four; a UN building is hit</h2>
+          <p>Drone attacks in Greater Khartoum and areas south of the capital killed
+          at least four people and damaged a United Nations facility. A local aid
+          group said the RSF attacked the village of Abu Qalb in West Kordofan.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"></div>
+        <div class="txt">
+          <div class="kicker">Markets &middot; Global</div>
+          <h2>AI rout spreads: Seoul tumbles 3.3%, oil slips to about $92</h2>
+          <p>The KOSPI fell 161.42 points, or 3.31%, to 4,708.54, its lowest close
+          since 13 January, as AI-linked shares were sold. Brent eased to about $92
+          a barrel as attacks in the Gulf limited losses.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"></div>
+        <div class="txt">
+          <div class="kicker">Technology &middot; Bridgetown, Barbados</div>
+          <h2>UN and Barbados open AI safety summit on national capacity</h2>
+          <p>The Bridgetown Special Summit on AI Safety opened with UN Secretary-General
+          Ant&oacute;nio Guterres and Prime Minister Mia Mottley. Only six low-income
+          countries have national cyber incident response teams.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"></div>
+        <div class="txt">
+          <div class="kicker">Cyber &middot; Seoul and US ports</div>
+          <h2>8,000 clients hit at Samsung Securities; ports report a surge</h2>
+          <p>Personal data of more than 8,000 Samsung Securities clients in South Korea
+          was exposed in an intrusion. The Port of Corpus Christi, handling 2.3 million
+          barrels of crude a day, reports thousands of daily attack attempts.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph"></div>
+        <div class="txt">
+          <div class="kicker">Colombia &middot; Choc&oacute;</div>
+          <h2>Malaria cases surge in quake-stricken Choc&oacute;</h2>
+          <p>Save the Children warned that children in the Choc&oacute; region, hit by
+          August's earthquake, face a second emergency as malaria cases rise and
+          floodwater spreads the disease.</p>
+        </div>
+      </article>
+
+    </main>
+
+    <div class="also">
+      <div>
+        <div class="also-label">Libya</div>
+        <div class="also-body">Eastern Libya asks the UN to probe drone attacks on
+        Russian and Maltese vessels near Benghazi.</div>
+      </div>
+      <div>
+        <div class="also-label">Obituary</div>
+        <div class="also-body">Italian jeweller Paolo Bulgari, who made pieces for
+        Princess Diana, dies at 89 in Rome.</div>
+      </div>
+      <div>
+        <div class="also-label">Football</div>
+        <div class="also-body">Simeone passes Aragon&eacute;s with a 345th La Liga win
+        as Atl&eacute;tico Madrid beat Getafe 3-0.</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="mark">THE DAILY GLOBE</div>
+      <div>Illustrations generated by AI &mdash; not news photographs. Every item above
+      was reported on Monday 23 November 2026.</div>
+    </div>
+
+  </div>
+</body>
+</html>

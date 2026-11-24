@@ -238,6 +238,29 @@ function splitBox(box) {
   return [makeBox(sorted.slice(0, bestCut)), makeBox(sorted.slice(bestCut))];
 }
 
+/** Encodes 8-bit RGB (three bytes per pixel) as a PNG, with no filtering. */
+export function encodeTruecolorPNG(width, height, rgb) {
+  const stride = width * 3;
+  const raw = Buffer.alloc(height * (stride + 1));
+  for (let y = 0; y < height; y++) {
+    raw[y * (stride + 1)] = 0;
+    rgb.copy(raw, y * (stride + 1) + 1, y * stride, (y + 1) * stride);
+  }
+  const idat = zlib.deflateSync(raw, { level: 9 });
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  return Buffer.concat([
+    SIGNATURE,
+    chunk("IHDR", ihdr),
+    chunk("IDAT", idat),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
 /** Encodes 8-bit indexed RGB as a PNG with an adaptive filter per scanline. */
 export function encodeIndexedPNG(width, height, palette, indices) {
   const plte = Buffer.alloc(palette.length * 3);

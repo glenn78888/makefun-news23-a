@@ -139,7 +139,7 @@ const ICON_CELLS = {
        6: ICON_BOXES.aSunSea, 7: ICON_BOXES.bDomeFlag },
 };
 
-function cardHtml(item, region, tile, icons) {
+function cardHtml(item, region, tileW, tileH, icons) {
   const colour = region.color;
   const box = item.icon ? ICON_CELLS[item.icon.sheet]?.[item.icon.cell] : undefined;
   const sheetIndex = box ? box.src : null;
@@ -148,10 +148,10 @@ function cardHtml(item, region, tile, icons) {
   if (!box || !icons.sheets[sheetIndex]) {
     tile_ = `<div class="ic">${fallbackGlyph(item, colour)}</div>`;
   } else {
-    const scale = Math.min(tile / box.w, tile / box.h);
+    const scale = Math.min(tileW / box.w, tileH / box.h);
     const drawn = 1024 * scale;
-    const offsetX = -box.x * scale + (tile - box.w * scale) / 2;
-    const offsetY = -box.y * scale + (tile - box.h * scale) / 2;
+    const offsetX = -box.x * scale + (tileW - box.w * scale) / 2;
+    const offsetY = -box.y * scale + (tileH - box.h * scale) / 2;
     const style =
       `background-image:var(--sheet${sheetIndex});` +
       `background-size:${drawn.toFixed(1)}px ${drawn.toFixed(1)}px;` +
@@ -178,11 +178,13 @@ function cardHtml(item, region, tile, icons) {
 }
 
 function briefHtml(item, region) {
+  // The section heading already carries the date, so only the outlet is shown.
+  const outlet = String(item.source).split("·")[0].trim();
   return (
     `<div class="brief" style="--c:${region.color}">` +
     `<span class="n">${item.n}</span>` +
     `<span class="txt"><span class="place">${escapeHtml(item.place)}</span> — ${escapeHtml(item.headline)} ` +
-    `<span class="src">· ${escapeHtml(item.source)}</span></span></div>`
+    `<span class="src">· ${escapeHtml(outlet)}</span></span></div>`
   );
 }
 
@@ -244,10 +246,10 @@ function buildHtml(data, icons) {
   const half = Math.ceil(small.length / 2);
 
   const bigCards = big
-    .map((c) => cardHtml(c, regionOf[c.region], 36, icons))
+    .map((c) => cardHtml(c, regionOf[c.region], 76, 58, icons))
     .join("");
   const smallRow = (list) =>
-    list.map((c) => cardHtml(c, regionOf[c.region], 23, icons)).join("");
+    list.map((c) => cardHtml(c, regionOf[c.region], 50, 38, icons)).join("");
 
   const briefs = data.briefs;
   const perColumn = Math.ceil(briefs.length / 2);
@@ -331,17 +333,44 @@ function encodeWithinLimit(png) {
   return best;
 }
 
-/** Runs the page in Chrome and reports the height of its content. */
+/**
+ * Runs the page in Chrome and checks it.
+ *
+ * Reports the height of the page and, for every card, whether its kicker
+ * line, headline, fact and source each sit wholly inside the card and do not
+ * overlap one another. Anything that fails is a hard error: no image is
+ * written.
+ */
 function measure(chrome, htmlPath) {
   const probe = htmlPath.replace(/\.html$/, "-measure.html");
   const script =
     "<script>addEventListener('load',()=>{const p=document.querySelector('.page');" +
     "const o=[];for(const el of document.querySelectorAll('.page > *')){" +
     "o.push(Math.round(el.getBoundingClientRect().bottom));}" +
-    "const clipped=[];for(const el of document.querySelectorAll('.card,.brief,.num,.pin .text,.datecheck')){" +
-    "if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1){" +
-    "clipped.push((el.className||'')+'#'+(el.querySelector('.tagline span')?.textContent||el.textContent.slice(0,18)));}}" +
-    "document.title='MEASURE '+(p.scrollHeight)+' '+o.join(',')+' OVER:'+clipped.join('|');});</script>";
+    "const probs=[];" +
+    "const hit=(a,b)=>a.left<b.right-0.5&&b.left<a.right-0.5&&a.top<b.bottom-0.5&&b.top<a.bottom-0.5;" +
+    "for(const card of document.querySelectorAll('.card')){" +
+    "const n=(card.querySelector('.tagline span')||{}).textContent||card.textContent.slice(0,16);" +
+    "const cr=card.getBoundingClientRect();" +
+    "const parts=[['tag',card.querySelector('.tagline')],['head',card.querySelector('h3')]," +
+    "['fact',card.querySelector('p')],['src',card.querySelector('.srcrow')]];const rects=[];" +
+    "for(const part of parts){const el=part[1];const name=part[0];" +
+    "if(!el){probs.push(n+': missing '+name);continue;}" +
+    "const r=el.getBoundingClientRect();" +
+    "if(r.height<1){probs.push(n+': empty '+name);continue;}" +
+    "if(r.top<cr.top-0.6||r.bottom>cr.bottom+0.6||r.left<cr.left-0.6||r.right>cr.right+0.6){" +
+    "probs.push(n+': '+name+' outside the card');}" +
+    "if(name==='src'&&!el.textContent.trim()){probs.push(n+': no source');}" +
+    "if(name==='tag'&&el.scrollWidth>el.clientWidth+1){probs.push(n+': the tag line is truncated');}" +
+    "const lh=parseFloat(getComputedStyle(el).lineHeight)||10;" +
+    "if(name==='head'&&r.height>2.5*lh){probs.push(n+': the headline runs to more than two lines');}" +
+    "if(name==='fact'&&r.height>2.5*lh){probs.push(n+': the fact runs to more than two lines');}" +
+    "rects.push([name,r]);}" +
+    "for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){" +
+    "if(hit(rects[i][1],rects[j][1])){probs.push(n+': '+rects[i][0]+' overlaps '+rects[j][0]);}}}" +
+    "const clipped=[];for(const el of document.querySelectorAll('.brief,.num,.datecheck,.legend')){" +
+    "if(el.scrollHeight>el.clientHeight+1){clipped.push(el.className);}}" +
+    "document.title='MEASURE '+(p.scrollHeight)+' '+o.join(',')+' PROB:'+probs.join('|')+' CLIP:'+clipped.join('|');});</script>";
   writeFileSync(probe, readFileSync(htmlPath, "utf8").replace("</body>", `${script}</body>`));
 
   const result = spawnSync(chrome, [
@@ -351,7 +380,18 @@ function measure(chrome, htmlPath) {
   ], { encoding: "utf8" });
 
   const match = /<title>MEASURE ([^<]*)<\/title>/.exec(result.stdout || "");
-  return match ? match[1] : "unknown";
+  if (!match) return { metrics: "unknown", problems: ["the page did not report its layout"] };
+
+  const metrics = match[1];
+  const problems = [];
+  const problemPart = /PROB:(.*?) CLIP:/.exec(metrics);
+  if (problemPart && problemPart[1].trim()) problems.push(...problemPart[1].split("|"));
+  const clipPart = /CLIP:(.*)$/.exec(metrics);
+  if (clipPart && clipPart[1].trim()) problems.push(...clipPart[1].split("|").map((c) => `clipped ${c}`));
+  const height = Number(/^MEASURE (\d+)/.exec(metrics)?.[1] ?? 0);
+  if (height > 1024) problems.push(`the page is ${height} px tall, over the 1024 px frame`);
+
+  return { metrics, problems };
 }
 
 function main() {
@@ -364,7 +404,11 @@ function main() {
   const htmlPath = join(BUILD, "news.html");
   writeFileSync(htmlPath, html);
 
-  console.log(`layout: ${measure(findChrome(), htmlPath)}`);
+  const check = measure(findChrome(), htmlPath);
+  console.log(`layout: ${check.metrics}`);
+  if (check.problems.length) {
+    throw new Error(`the page does not fit: ${check.problems.join("; ")}`);
+  }
 
   const shotPath = join(BUILD, "shot.png");
   if (existsSync(shotPath)) unlinkSync(shotPath);

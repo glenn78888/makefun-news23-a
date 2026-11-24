@@ -72,9 +72,9 @@
       "status": "CONFIRMED", "icon": { "sheet": 0, "cell": 2 }, "lat": 58.0, "lon": 56.3
     },
     {
-      "n": 4, "region": "asia", "place": "China & Switzerland", "field": "Diplomacy",
-      "headline": "China asks Bern for “practical action” on Taiwan and the EU rift",
-      "fact": "Wang Yi told Swiss foreign minister Ignazio Cassis that Bern should help resolve China–EU trade differences.",
+      "n": 4, "region": "asia", "place": "China–Swiss", "field": "Diplomacy",
+      "headline": "China asks Bern for action on Taiwan and the EU rift",
+      "fact": "Wang Yi told Ignazio Cassis to help resolve the China–EU rift.",
       "figure": "TAIWAN",
       "source": "Reuters, SBS, Zaobao · 23 Nov",
       "url": "https://www.reuters.com/world/china/china-calls-switzerland-help-resolve-eu-trade-rift-oppose-taiwan-independence-2026-11-23/",
@@ -83,7 +83,7 @@
     {
       "n": 5, "region": "asia", "place": "Nepal & India", "field": "Humanitarian",
       "headline": "India pledges $1.62bn to rebuild flood-hit Nepal",
-      "fact": "The 26 August floods killed about 1,500 people, left 5,200 missing and cost $4.7 billion.",
+      "fact": "The August floods killed 1,500 people and cost $4.7bn.",
       "figure": "$1.62bn",
       "source": "AP, Reuters · 23 Nov",
       "url": "https://abcnews.com/International/wireStory/india-announces-16-billion-aid-package-nepals-flood-138369908",
@@ -91,8 +91,8 @@
     },
     {
       "n": 6, "region": "asia", "place": "Seoul", "field": "Cyber",
-      "headline": "Samsung Securities breach exposes the data of 8,241 clients",
-      "fact": "An intrusion in the firm's customer response system leaked names and account numbers; trading was untouched.",
+      "headline": "Samsung Securities breach hits 8,241 clients",
+      "fact": "Names and account numbers leaked; trading systems were not hit.",
       "figure": "8,241",
       "source": "Yonhap, KBS, JoongAng · 23 Nov",
       "url": "https://en.yna.co.kr/view/AEN20261123002951320",
@@ -100,8 +100,8 @@
     },
     {
       "n": 7, "region": "world", "place": "Wall Street", "field": "Markets",
-      "headline": "Best day since 2025: S&P 500 +4.73% to 7,237, Nasdaq +6.51%",
-      "fact": "The rally followed the AI rout of the previous week; Nvidia alone added about a trillion dollars.",
+      "headline": "Best day since 2025: S&P 500 +4.73%",
+      "fact": "The rally followed the week’s AI rout; Nvidia added $1tn.",
       "figure": "+4.73%",
       "source": "CNBC, Reuters, NBC · 23 Nov",
       "url": "https://www.nbcnews.com/business/markets/stocks-rebound-ai-tech-selloff-nvidia-rcna610833",
@@ -109,8 +109,8 @@
     },
     {
       "n": 8, "region": "europe", "place": "Madrid", "field": "Law",
-      "headline": "Spain's top court grants amnesty to Carles Puigdemont",
-      "fact": "Applying the 2023 amnesty law, the Supreme Court closed the 2017 independence proceedings.",
+      "headline": "Spain's top court grants amnesty to Puigdemont",
+      "fact": "The 2023 amnesty law closed the 2017 independence case.",
       "figure": "AMNESTY",
       "source": "CNN, Reuters, El Constitucional · 23 Nov",
       "url": "https://www.cnn.com/2026/11/23/europe/spanish-court-carles-puigdemont-exile-intl",
@@ -119,7 +119,7 @@
     {
       "n": 9, "region": "europe", "place": "Kyiv region", "field": "Conflict",
       "headline": "Russian attack on Dymer kills 11, officials say",
-      "fact": "The strike came as Ukraine mounted its largest drone attack yet on western Russia.",
+      "fact": "It came as Ukraine mounted a huge drone attack on Russia.",
       "figure": "11 DEAD",
       "source": "Reuters · 23 Nov",
       "url": "https://www.reuters.com/world/russian-attack-ukraines-dymer-kyiv-region-kills-11-official-says-2026-11-23/",
@@ -128,7 +128,7 @@
     {
       "n": 10, "region": "americas", "place": "Villavicencio", "field": "Conflict",
       "headline": "Car bomb in Villavicencio injures at least 21",
-      "fact": "The blast in the oil city of Meta injured at least 21 people on Monday.",
+      "fact": "The blast in the oil city of Meta hurt at least 21 people.",
       "figure": "21 HURT",
       "source": "Anadolu · 23 Nov",
       "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_November_23",
@@ -137,7 +137,7 @@
     {
       "n": 11, "region": "americas", "place": "Cúcuta", "field": "Conflict",
       "headline": "Drone attack on a police station injures three",
-      "fact": "Some 60 homes were damaged in the attack on the border city's police station.",
+      "fact": "60 homes were damaged in the attack on the police station.",
       "figure": "60 HOMES",
       "source": "Colombia Reports · 23 Nov",
       "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_November_23",
@@ -145,8 +145,8 @@
     },
     {
       "n": 12, "region": "africa", "place": "Benghazi, Libya", "field": "Diplomacy",
-      "headline": "Libya files a UN complaint over the Benghazi ship attacks",
-      "fact": "Eastern Libya asked the UN to probe drones that hit a Russian ship and a Maltese-flagged vessel.",
+      "headline": "Libya files a UN complaint over the Benghazi attacks",
+      "fact": "Benghazi asked the UN to probe drones that hit two ships.",
       "figure": "UN PROBE",
       "source": "Anadolu, Reuters, DW · 23 Nov",
       "url": "https://www.aa.com.tr/en/middle-east/libya-s-eastern-based-government-files-un-complaint-over-benghazi-ship-attacks/4133880",
@@ -155,7 +155,7 @@
     {
       "n": 13, "region": "oceania", "place": "Suva, Fiji", "field": "Climate",
       "headline": "Fiji urges Pacific unity as El Niño lifts cyclone risk",
-      "fact": "Pacific leaders were told to prepare for an active cyclone season as El Niño peaks over the new year.",
+      "fact": "Leaders were told to prepare for an active cyclone season.",
       "figure": "EL NIÑO",
       "source": "Pacific Islands News Association · 23 Nov",
       "url": "https://pina.com.fj/2026/11/23/nawadra-urges-pacific-unity-as-el-nino-raises-threat-of-active-cyclone-season/",
@@ -163,8 +163,8 @@
     },
     {
       "n": 14, "region": "africa", "place": "Khartoum, Sudan", "field": "Conflict",
-      "headline": "RSF attacks the village of Abu Qalb in West Kordofan",
-      "fact": "An aid group said homes were looted and shops and livestock taken in the raid.",
+      "headline": "RSF raid on the village of Abu Qalb",
+      "fact": "An aid group said homes were looted in West Kordofan.",
       "figure": "RSF RAID",
       "source": "Anadolu · 23 Nov",
       "url": "https://aa.com.tr/en/world/morning-briefing-nov-23-2026/4133974",
@@ -172,8 +172,8 @@
     },
     {
       "n": 15, "region": "americas", "place": "Bridgetown", "field": "Tech",
-      "headline": "UN and Barbados open the Bridgetown AI safety summit",
-      "fact": "Only six low-income countries have national cyber incident response teams, the summit was told.",
+      "headline": "UN and Barbados open an AI safety summit",
+      "fact": "Only six low-income countries have national cyber teams.",
       "figure": "6 COUNTRIES",
       "source": "UN, UN News · 23 Nov",
       "url": "https://news.un.org/en/story/2026/11/1168854",
@@ -207,8 +207,8 @@
       "status": "CONFIRMED", "lat": 16.8, "lon": 96.2
     },
     {
-      "n": 19, "region": "asia", "place": "Gopalganj, Bangladesh", "field": "Conflict",
-      "headline": "Clashes leave at least 30 injured in Gopalganj",
+      "n": 19, "region": "asia", "place": "Gopalganj", "field": "Conflict",
+      "headline": "Clashes leave at least 30 injured",
       "fact": "Eight were seriously hurt and 12 shops were vandalised, police said.",
       "source": "Daily Star, Business Standard · 23 Nov",
       "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_November_23",
@@ -280,22 +280,14 @@
     },
     {
       "n": 28, "region": "europe", "place": "Berlin & Copenhagen", "field": "Security",
-      "headline": "Some 450 German schools get bomb threats by email",
+      "headline": "450 German schools get bomb threats",
       "fact": "Danish schools were targeted too; police said the messages held no concrete danger.",
-      "source": "Reuters, DW, The Independent · 23 Nov",
+      "source": "Reuters, DW · 23 Nov",
       "url": "https://www.reuters.com/world/hundreds-german-schools-received-bomb-threats-bild-reports-2026-11-23/",
       "status": "CONFIRMED", "lat": 52.5, "lon": 13.4
     },
     {
-      "n": 29, "region": "world", "place": "Cape Canaveral", "field": "Space",
-      "headline": "Starship carries Starlink Group 30-1 into orbit",
-      "fact": "The launch from Kennedy Space Center was listed for Monday, with the flight time still to be confirmed.",
-      "source": "Wikipedia launch list · 23 Nov",
-      "url": "https://en.wikipedia.org/wiki/List_of_spaceflight_launches_in_October%E2%80%93December_2026",
-      "status": "REPORTED", "lat": 28.6, "lon": -80.6
-    },
-    {
-      "n": 30, "region": "europe", "place": "Madrid", "field": "Sport",
+      "n": 29, "region": "europe", "place": "Madrid", "field": "Sport",
       "headline": "Simeone's 345th La Liga win passes Aragones",
       "fact": "Atlético beat Getafe 3-0 and moved past the club legend in the record books.",
       "source": "Reuters via Dubai Eye, Observer · 23 Nov",
@@ -303,7 +295,7 @@
       "status": "CONFIRMED", "lat": 40.4, "lon": -3.7
     },
     {
-      "n": 31, "region": "africa", "place": "Nairobi & Kinshasa", "field": "Diplomacy",
+      "n": 30, "region": "africa", "place": "Nairobi & Kinshasa", "field": "Diplomacy",
       "headline": "Kenya and DR Congo restore full diplomatic relations",
       "fact": "Presidents Ruto and Tshisekedi agreed ambassadors, a joint commission and wider trade ties.",
       "source": "AllAfrica · 23 Nov",
@@ -311,7 +303,7 @@
       "status": "REPORTED", "lat": -1.3, "lon": 36.8
     },
     {
-      "n": 32, "region": "africa", "place": "Abuja", "field": "Health",
+      "n": 31, "region": "africa", "place": "Abuja", "field": "Health",
       "headline": "Nigeria urges an end to penalties for attempted suicide",
       "fact": "President Tinubu asked parliament to fund treatment instead; about 7,000 people die each year.",
       "source": "AllAfrica · 23 Nov",
@@ -319,7 +311,7 @@
       "status": "REPORTED", "lat": 9.1, "lon": 7.5
     },
     {
-      "n": 33, "region": "oceania", "place": "Vanuatu", "field": "Disaster",
+      "n": 32, "region": "oceania", "place": "Vanuatu", "field": "Disaster",
       "headline": "Magnitude 6.5 earthquake in the Vanuatu region",
       "fact": "The shock was recorded at 02:40 UTC, 598 km below the surface.",
       "source": "USGS · 23 Nov",
@@ -327,7 +319,7 @@
       "status": "OFFICIAL", "lat": -13.6, "lon": 172.3
     },
     {
-      "n": 34, "region": "oceania", "place": "Fiji", "field": "Sport",
+      "n": 33, "region": "oceania", "place": "Fiji", "field": "Sport",
       "headline": "Fiji edges Italy for a first Nations Championship win",
       "fact": "The island side took the game in the new tournament for national sides.",
       "source": "Pacific Islands News Association · 23 Nov",
@@ -335,24 +327,16 @@
       "status": "REPORTED", "lat": -18.1, "lon": 178.4
     },
     {
-      "n": 35, "region": "asia", "place": "Sriharikota, India", "field": "Space",
-      "headline": "India's SSLV carries AayulSAT-1A into orbit",
-      "fact": "The small satellite went up from the Satish Dhawan Space Centre on Monday.",
-      "source": "Wikipedia launch list · 23 Nov",
-      "url": "https://en.wikipedia.org/wiki/List_of_spaceflight_launches_in_October%E2%80%93December_2026",
-      "status": "REPORTED", "lat": 13.7, "lon": 80.2
-    },
-    {
-      "n": 36, "region": "world", "place": "Seoul & New York", "field": "Markets",
-      "headline": "Asia tumbles as the AI rout spreads; Wall Street rallies",
+      "n": 34, "region": "world", "place": "Seoul & New York", "field": "Markets",
+      "headline": "Asia tumbles, Wall Street rallies",
       "fact": "The KOSPI fell 3.31% to 4,708.54, its lowest since 13 January, while Wall Street closed 4.73% higher.",
       "source": "UPI, CNBC, Reuters · 23 Nov",
       "url": "https://www.upi.com/Top_News/World-News/2026/11/23/korea-KOSPI-Korea-Stock-Index-shares-plunge-AI-jitters/9261795418822/",
       "status": "CONFIRMED", "lat": 37.6, "lon": 127.0
     },
     {
-      "n": 37, "region": "world", "place": "Pacific Ocean", "field": "Climate",
-      "headline": "Tropical Depression Xavier forms in the south Pacific",
+      "n": 35, "region": "world", "place": "South Pacific", "field": "Climate",
+      "headline": "Tropical Depression Xavier forms",
       "fact": "The first advisory was issued at 00:00 UTC on Monday, with winds near 30 knots.",
       "source": "JTWC advisory via calamity.live · 23 Nov",
       "url": "https://calamity.live/event/jtwc_SH042027/four-cyclone-unknown-s85w1590-2026-11-15",

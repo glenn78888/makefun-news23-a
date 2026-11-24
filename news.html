@@ -258,28 +258,28 @@
     overflow: hidden;
   }
 
-  .card.big { flex: 1; height: 138px; }
-  .card.small { flex: 1; height: 112px; }
+  .card.big { flex: 1; height: 166px; }
+  .card.small { flex: 1; height: 120px; }
 
   .card .icon { position: relative; }
 
   .icon {
-    height: 46px;
+    height: 66px;
     flex: none;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     padding: 4px 5px;
     background: color-mix(in srgb, var(--c) 13%, #f8f3e6);
     border-bottom: 1px solid var(--rule);
     overflow: hidden;
   }
 
-  .card.small .icon { height: 30px; padding: 3px 4px; gap: 4px; }
+  .card.small .icon { height: 44px; padding: 3px 4px; gap: 5px; }
 
   .ic {
-    width: 36px;
-    height: 36px;
+    width: 76px;
+    height: 58px;
     flex: none;
     border: 1px solid var(--rule);
     background-color: #f8f3e6;
@@ -287,7 +287,7 @@
     overflow: hidden;
   }
 
-  .card.small .ic { width: 23px; height: 23px; }
+  .card.small .ic { width: 50px; height: 38px; }
 
   .ic .glyph { display: block; width: 100%; height: 100%; }
 
@@ -318,7 +318,9 @@
 
   .card.small .icon .place { font-size: 5.2px; letter-spacing: .5px; }
 
-  .body { padding: 3px 5px 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .body { padding: 3px 5px 5px; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .body > * { flex: none; }
 
   .tagline {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -356,7 +358,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding-top: 2px;
+    padding-top: 1px;
   }
 
   .card h3 {

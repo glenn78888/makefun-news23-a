@@ -1,0 +1,17 @@
+{
+  "sheets": [
+    {
+      "name": "sheet-a",
+      "file": "icons-a.jpg"
+    },
+    {
+      "name": "sheet-b",
+      "file": "icons-b.jpg"
+    },
+    {
+      "name": "sheet-c",
+      "file": "icons-c.jpg"
+    }
+  ],
+  "unusable": []
+}

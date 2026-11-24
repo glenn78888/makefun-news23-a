@@ -1,10 +1,11 @@
-// Renders news.html into the entry image.
+// Renders the day's page.
 //
 //   node tools/render.mjs
 //
-// The page is rendered with the Chrome that ships with macOS, in headless
-// mode, and the screenshot is then re-encoded as an indexed-colour PNG so
-// that the file fits under 1 MiB. Every step is deterministic.
+// The page is a template (news.html) plus one data file (data/day.json); this
+// script fills the template in, renders it with the Chrome that ships with
+// macOS in headless mode, and re-encodes the screenshot as an indexed-colour
+// PNG so the file stays well under 1 MiB. Every step is deterministic.
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -13,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { decodePNG, encodeIndexedPNG, quantise } from "./png.mjs";
+import { mapSvg } from "./map.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BUILD = join(ROOT, "build");
@@ -28,33 +30,268 @@ const CHROME_CANDIDATES = [
   "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
 ];
 
-function findChrome() {
-  for (const candidate of CHROME_CANDIDATES) {
-    if (existsSync(candidate)) return candidate;
-  }
-  throw new Error("no Chrome binary found");
-}
+const escapeHtml = (text) =>
+  String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 
-function loadManifest() {
-  const path = join(ASSETS, "manifest.json");
-  if (!existsSync(path)) return {};
+const findChrome = () => {
+  for (const candidate of CHROME_CANDIDATES) if (existsSync(candidate)) return candidate;
+  throw new Error("no Chrome binary found");
+};
+
+function loadIcons() {
+  const path = join(ASSETS, "icons.json");
+  if (!existsSync(path)) return { sheets: [], unusable: [] };
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-/** Puts an <img> into every .ph box that names an illustration we have. */
-function inlineIllustrations(html, manifest) {
-  return html.replace(
-    /<div class="([^"]*)" data-img="([^"]+)"><\/div>/g,
-    (_match, classes, name) => {
-      const entry = manifest[name];
-      if (!entry || !existsSync(join(ASSETS, entry.file))) {
-        return `<div class="${classes} pending"></div>`;
-      }
-      const bytes = readFileSync(join(ASSETS, entry.file));
-      const mime = entry.file.endsWith(".png") ? "image/png" : "image/jpeg";
-      return `<div class="${classes}"><img src="data:${mime};base64,${bytes.toString("base64")}" alt=""></div>`;
-    },
+/** The glyph used when a generated icon cell cannot be used. */
+function fallbackGlyph(item, colour) {
+  const shapes = [
+    "M8 30 C20 18, 30 42, 42 30 C54 18, 64 42, 76 30",
+    "M42 10 C24 26, 60 34, 42 54 C34 44, 20 40, 42 10 Z",
+    "M20 46 L42 12 L64 46 Z",
+    "M42 12 A22 22 0 1 1 41.9 12 Z M42 24 A10 10 0 1 0 42.1 24 Z",
+    "M42 8 L50 28 L70 28 L54 42 L61 62 L42 50 L23 62 L30 42 L14 28 L34 28 Z",
+    "M14 20 L70 20 M14 32 L70 32 M14 44 L70 44 M14 20 L14 44 M70 20 L70 44",
+    "M14 44 C24 20, 60 20, 70 44",
+    "M42 10 L42 54 M20 26 L64 26 M26 18 L58 46 M58 18 L26 46",
+  ];
+  const shape = shapes[item.n % shapes.length];
+  return (
+    `<svg class="glyph" viewBox="0 0 84 72" preserveAspectRatio="xMidYMid slice" ` +
+    `xmlns="http://www.w3.org/2000/svg">` +
+    `<rect width="84" height="72" fill="${colour}"/>` +
+    `<path d="${shape}" fill="none" stroke="#fdfaf2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `</svg>`
   );
+}
+
+/** Builds the stylesheet rules that hold the generated icon sheets. */
+function iconSheetStyles(sheets) {
+  return sheets
+    .map((sheet, index) => {
+      const bytes = readFileSync(join(ASSETS, sheet.file));
+      const mime = sheet.file.endsWith(".png") ? "image/png" : "image/jpeg";
+      return `--sheet${index}:url(data:${mime};base64,${bytes.toString("base64")});`;
+    })
+    .join("\n");
+}
+
+// The crop boxes of the generated icon sheets, in sheet pixels. The sheets are
+// 1024x1024; each entry names the sheet it comes from and the rectangle that
+// holds one flat scene.
+const ICON_BOXES = {
+  // sheet A: 4 columns of scenes over 5 rows
+  aTug:      { src: 0, x: 70,  y: 60,  w: 180, h: 130 },
+  aBoat:     { src: 0, x: 295, y: 75,  w: 180, h: 110 },
+  aSunSea:   { src: 0, x: 530, y: 55,  w: 165, h: 115 },
+  aVillage:  { src: 0, x: 740, y: 70,  w: 200, h: 110 },
+  aTable:    { src: 0, x: 75,  y: 245, w: 180, h: 110 },
+  aValley:   { src: 0, x: 300, y: 245, w: 200, h: 120 },
+  aWaves:    { src: 0, x: 535, y: 265, w: 165, h: 105 },
+  aTower:    { src: 0, x: 740, y: 240, w: 190, h: 120 },
+  aBurst:    { src: 0, x: 70,  y: 430, w: 175, h: 115 },
+  aCranes:   { src: 0, x: 295, y: 435, w: 190, h: 110 },
+  aBridge:   { src: 0, x: 530, y: 430, w: 195, h: 115 },
+  aDome:     { src: 0, x: 740, y: 430, w: 185, h: 120 },
+  aCapitol:  { src: 0, x: 75,  y: 635, w: 185, h: 115 },
+  aDomeTree: { src: 0, x: 295, y: 635, w: 190, h: 115 },
+  aGoldDome: { src: 0, x: 530, y: 630, w: 185, h: 120 },
+  aCraneShip:{ src: 0, x: 740, y: 625, w: 200, h: 120 },
+  aCargo:    { src: 0, x: 70,  y: 830, w: 185, h: 125 },
+  aBarge:    { src: 0, x: 300, y: 855, w: 190, h: 95 },
+  // sheet B: 5 columns of scenes over 4 rows
+  bHouse:    { src: 1, x: 95,  y: 85,  w: 115, h: 180 },
+  bTowers:   { src: 1, x: 455, y: 100, w: 120, h: 165 },
+  bDomeCrane:{ src: 1, x: 620, y: 90,  w: 120, h: 175 },
+  bBuildings:{ src: 1, x: 795, y: 120, w: 120, h: 145 },
+  bExplosion:{ src: 1, x: 95,  y: 320, w: 115, h: 150 },
+  bDomeFlag: { src: 1, x: 265, y: 320, w: 115, h: 150 },
+  bSail:     { src: 1, x: 440, y: 320, w: 130, h: 155 },
+  bPalmHouse:{ src: 1, x: 620, y: 320, w: 120, h: 150 },
+  bTrees:    { src: 1, x: 790, y: 320, w: 125, h: 150 },
+  bShell:    { src: 1, x: 95,  y: 540, w: 120, h: 150 },
+  bHut:      { src: 1, x: 255, y: 540, w: 120, h: 150 },
+  bTower:    { src: 1, x: 440, y: 540, w: 120, h: 150 },
+  bSunTrees: { src: 1, x: 630, y: 540, w: 115, h: 145 },
+  bDish:     { src: 1, x: 800, y: 540, w: 120, h: 150 },
+  bSea:      { src: 1, x: 95,  y: 760, w: 120, h: 150 },
+  bGlobe:    { src: 1, x: 255, y: 755, w: 125, h: 160 },
+  bPlinth:   { src: 1, x: 440, y: 760, w: 120, h: 150 },
+  bFlame:    { src: 1, x: 630, y: 755, w: 120, h: 160 },
+  bHouseFig: { src: 1, x: 800, y: 775, w: 120, h: 130 },
+  // sheet C: four scenes in a 2 by 2 grid
+  cRack:     { src: 2, x: 95,  y: 105, w: 300, h: 320 },
+  cBars:     { src: 2, x: 615, y: 135, w: 300, h: 275 },
+  cRefinery: { src: 2, x: 95,  y: 590, w: 300, h: 320 },
+  cCabinet:  { src: 2, x: 635, y: 640, w: 265, h: 270 },
+};
+
+// Which crop each (sheet, cell) pair of the data file points at.
+const ICON_CELLS = {
+  0: { 0: ICON_BOXES.cRack, 1: ICON_BOXES.aBoat, 2: ICON_BOXES.cRefinery, 4: ICON_BOXES.aTable,
+       5: ICON_BOXES.aValley, 6: ICON_BOXES.cCabinet, 7: ICON_BOXES.aCapitol,
+       9: ICON_BOXES.cBars, 10: ICON_BOXES.aCranes, 11: ICON_BOXES.aBurst },
+  1: { 1: ICON_BOXES.bHut, 2: ICON_BOXES.bExplosion, 3: ICON_BOXES.aTower, 5: ICON_BOXES.aCranes,
+       6: ICON_BOXES.aSunSea, 7: ICON_BOXES.bDomeFlag },
+};
+
+function cardHtml(item, region, tile, icons) {
+  const colour = region.color;
+  const box = item.icon ? ICON_CELLS[item.icon.sheet]?.[item.icon.cell] : undefined;
+  const sheetIndex = box ? box.src : null;
+
+  let tile_;
+  if (!box || !icons.sheets[sheetIndex]) {
+    tile_ = `<div class="ic">${fallbackGlyph(item, colour)}</div>`;
+  } else {
+    const scale = Math.min(tile / box.w, tile / box.h);
+    const drawn = 1024 * scale;
+    const offsetX = -box.x * scale + (tile - box.w * scale) / 2;
+    const offsetY = -box.y * scale + (tile - box.h * scale) / 2;
+    const style =
+      `background-image:var(--sheet${sheetIndex});` +
+      `background-size:${drawn.toFixed(1)}px ${drawn.toFixed(1)}px;` +
+      `background-position:${offsetX.toFixed(1)}px ${offsetY.toFixed(1)}px;`;
+    tile_ = `<div class="ic" style="${style}"></div>`;
+  }
+
+  const place = item.big
+    ? `<div class="place">${escapeHtml(item.place)}</div>`
+    : "";
+
+  return (
+    `<article class="card ${item.big ? "big" : "small"}" style="--c:${colour}">` +
+    `<div class="icon">${tile_}` +
+    `<div class="figure">${escapeHtml(item.figure)}</div>${place}` +
+    `<span class="badge ${item.status}">${item.status}</span></div>` +
+    `<div class="body">` +
+    `<div class="tagline"><span>${escapeHtml(item.n)}. ${escapeHtml(item.place.toUpperCase())} · ${escapeHtml(item.field.toUpperCase())}</span></div>` +
+    `<div class="head"><h3>${escapeHtml(item.headline)}</h3></div>` +
+    `<p>${escapeHtml(item.fact)}</p>` +
+    `<div class="srcrow">${escapeHtml(item.source)}</div>` +
+    `</div></article>`
+  );
+}
+
+function briefHtml(item, region) {
+  return (
+    `<div class="brief" style="--c:${region.color}">` +
+    `<span class="n">${item.n}</span>` +
+    `<span class="txt"><span class="place">${escapeHtml(item.place)}</span> — ${escapeHtml(item.headline)} ` +
+    `<span class="src">· ${escapeHtml(item.source)}</span></span></div>`
+  );
+}
+
+function buildHtml(data, icons) {
+  const regionOf = Object.fromEntries(data.regions.map((r) => [r.id, r]));
+  const all = [...data.cards, ...data.briefs];
+  const counts = {};
+  for (const item of all) counts[item.region] = (counts[item.region] ?? 0) + 1;
+
+  const total = all.length;
+  const regionTotal = data.regions.filter((r) => counts[r.id]).length;
+
+  const subtitle = data.subtitle
+    .map((s, i) =>
+      (i ? `<span class="dot">●</span>` : "") +
+      `<span style="color:${regionOf[s.region].color}">${escapeHtml(s.text)}</span>`)
+    .join("");
+
+  const timeline = data.timeline
+    .map((point, i) => {
+      const [hours, minutes] = point.time.split(":").map(Number);
+      const fraction = (hours * 60 + minutes) / 1440;
+      const up = i % 2 === 1;
+      const colour = regionOf[point.region].color;
+      const edge = i === 0 ? " first" : i === data.timeline.length - 1 ? " last" : "";
+      return (
+        `<div class="pin ${up ? "up" : "down"}${edge}" style="left:${(fraction * 100).toFixed(2)}%">` +
+        `<div class="dot" style="background:${colour}"></div>` +
+        `<div class="text">` +
+        `<div class="time" style="color:${colour}">${point.time} UTC</div>` +
+        `<div class="what">${escapeHtml(point.label)}</div>` +
+        `<div class="src">${escapeHtml(point.note)}</div>` +
+        `</div></div>`
+      );
+    })
+    .join("");
+
+  const ticks = [0, 6, 12, 18, 24]
+    .map((hour) => {
+      const fraction = (hour * 60) / 1440;
+      return `<div class="tick" style="left:${(fraction * 100).toFixed(2)}%"></div>`;
+    })
+    .join("");
+
+  const numbers = data.numbers
+    .map((n) =>
+      `<div class="num" style="--c:${regionOf[n.region].color}">` +
+      `<div class="v">${escapeHtml(n.value)}</div><div class="l">${escapeHtml(n.label)}</div></div>`)
+    .join("");
+
+  const regions = data.regions
+    .filter((r) => counts[r.id])
+    .map((r) =>
+      `<div class="region-chip" style="--c:${r.color}"><span>${r.name}</span><b>${counts[r.id]}</b></div>`)
+    .join("");
+
+  const big = data.cards.filter((c) => c.big);
+  const small = data.cards.filter((c) => !c.big);
+  const half = Math.ceil(small.length / 2);
+
+  const bigCards = big
+    .map((c) => cardHtml(c, regionOf[c.region], 36, icons))
+    .join("");
+  const smallRow = (list) =>
+    list.map((c) => cardHtml(c, regionOf[c.region], 23, icons)).join("");
+
+  const briefs = data.briefs;
+  const perColumn = Math.ceil(briefs.length / 2);
+  const briefColumns = [briefs.slice(0, perColumn), briefs.slice(perColumn)]
+    .map((column) => `<div class="brief-col">${column.map((b) => briefHtml(b, regionOf[b.region])).join("")}</div>`)
+    .join("");
+
+  const map = mapSvg(all, Object.fromEntries(data.regions.map((r) => [r.id, r.color])));
+
+  const excluded = data.excluded
+    .map((e) => `${escapeHtml(e.text)} <b>(${escapeHtml(e.date)})</b>`)
+    .join(" · ");
+
+  const legendKeys = data.statuses
+    .map((s) => `<span><b>${s.id}</b> = ${escapeHtml(s.text)}</span>`)
+    .join("");
+
+  const replacements = {
+    KICKER: escapeHtml(data.meta.kicker),
+    STRIP_NOTE: escapeHtml(
+      `${total} STORIES · ${regionTotal} REGIONS · ALL FROM ${data.meta.dateStrip}`),
+    DATE: escapeHtml(data.meta.date),
+    SUBTITLE: subtitle,
+    TIMELINE: ticks + timeline,
+    NUMBERS: numbers,
+    REGIONS: regions,
+    BIG_CARDS: bigCards,
+    SMALL_CARDS_1: smallRow(small.slice(0, half)),
+    SMALL_CARDS_2: smallRow(small.slice(half)),
+    MAP: map,
+    BRIEFS: briefColumns,
+    DATE_CHECK_1: escapeHtml(
+      `Every item on this page happened, or was first reported, on 23 November 2026 (UTC) — ${total} of them, across ${regionTotal} regions.`),
+    DATE_CHECK_2: `Deliberately excluded, because they belong to another date: ${excluded}`,
+    LEGEND_KEYS: legendKeys,
+    LEGEND_NOTE: escapeHtml(`${data.meta.legendNote}. ${data.meta.sourceNote}`),
+  };
+
+  let html = readFileSync(join(ROOT, "news.html"), "utf8");
+  html = html.replace("</head>", `<style>:root{${iconSheetStyles(icons.sheets)}}</style>\n</head>`);
+  for (const [key, value] of Object.entries(replacements)) {
+    html = html.replaceAll(`{{${key}}}`, value);
+  }
+  return html;
 }
 
 function renderScreenshot(chrome, htmlPath, shotPath) {
@@ -74,14 +311,9 @@ function renderScreenshot(chrome, htmlPath, shotPath) {
     `--screenshot=${shotPath}`,
     `file://${htmlPath}`,
   ];
-
   const result = spawnSync(chrome, args, { encoding: "utf8" });
-  if (result.status !== 0) {
-    throw new Error(`chrome exited ${result.status}: ${result.stderr || ""}`);
-  }
-  if (!existsSync(shotPath)) {
-    throw new Error(`chrome wrote no screenshot: ${result.stderr || ""}`);
-  }
+  if (result.status !== 0) throw new Error(`chrome exited ${result.status}: ${result.stderr || ""}`);
+  if (!existsSync(shotPath)) throw new Error(`chrome wrote no screenshot: ${result.stderr || ""}`);
 }
 
 function encodeWithinLimit(png) {
@@ -89,47 +321,60 @@ function encodeWithinLimit(png) {
   if (width !== 1024 || height !== 1024) {
     throw new Error(`screenshot is ${width}x${height}, expected 1024x1024`);
   }
-
   let best = null;
   for (const colors of PALETTE_SIZES) {
     const { palette, indices } = quantise(rgb, width, height, colors);
     const encoded = encodeIndexedPNG(width, height, palette, indices);
-    if (encoded.length <= SIZE_LIMIT) {
-      best = { encoded, colors };
-      break;
-    }
+    if (encoded.length <= SIZE_LIMIT) return { encoded, colors };
     if (!best) best = { encoded, colors };
   }
+  return best;
+}
 
-  return { ...best, width, height };
+/** Runs the page in Chrome and reports the height of its content. */
+function measure(chrome, htmlPath) {
+  const probe = htmlPath.replace(/\.html$/, "-measure.html");
+  const script =
+    "<script>addEventListener('load',()=>{const p=document.querySelector('.page');" +
+    "const o=[];for(const el of document.querySelectorAll('.page > *')){" +
+    "o.push(Math.round(el.getBoundingClientRect().bottom));}" +
+    "const clipped=[];for(const el of document.querySelectorAll('.card,.brief,.num,.pin .text,.datecheck')){" +
+    "if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1){" +
+    "clipped.push((el.className||'')+'#'+(el.querySelector('.tagline span')?.textContent||el.textContent.slice(0,18)));}}" +
+    "document.title='MEASURE '+(p.scrollHeight)+' '+o.join(',')+' OVER:'+clipped.join('|');});</script>";
+  writeFileSync(probe, readFileSync(htmlPath, "utf8").replace("</body>", `${script}</body>`));
+
+  const result = spawnSync(chrome, [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
+    "--window-size=1024,1024", "--virtual-time-budget=3000", "--dump-dom",
+    `file://${probe}`,
+  ], { encoding: "utf8" });
+
+  const match = /<title>MEASURE ([^<]*)<\/title>/.exec(result.stdout || "");
+  return match ? match[1] : "unknown";
 }
 
 function main() {
   mkdirSync(BUILD, { recursive: true });
 
-  const manifest = loadManifest();
-  const html = inlineIllustrations(readFileSync(join(ROOT, "news.html"), "utf8"), manifest);
+  const data = JSON.parse(readFileSync(join(ROOT, "data", "day.json"), "utf8"));
+  const icons = loadIcons();
+
+  const html = buildHtml(data, icons);
   const htmlPath = join(BUILD, "news.html");
   writeFileSync(htmlPath, html);
 
+  console.log(`layout: ${measure(findChrome(), htmlPath)}`);
+
   const shotPath = join(BUILD, "shot.png");
-  if (existsSync(shotPath)) rmFile(shotPath);
+  if (existsSync(shotPath)) unlinkSync(shotPath);
   renderScreenshot(findChrome(), htmlPath, shotPath);
 
-  const { encoded, colors, width, height } = encodeWithinLimit(readFileSync(shotPath));
+  const { encoded, colors } = encodeWithinLimit(readFileSync(shotPath));
   writeFileSync(OUT, encoded);
 
-  const missing = [...html.matchAll(/<div class="ph pending"><\/div>/g)].length;
-  console.log(`entry.png: ${width}x${height}, ${colors} colours, ${encoded.length} bytes`);
-  console.log(`illustrations used: ${Object.keys(manifest).length}, placeholders left: ${missing}`);
-}
-
-function rmFile(path) {
-  try {
-    unlinkSync(path);
-  } catch {
-    // nothing to remove
-  }
+  const total = data.cards.length + data.briefs.length;
+  console.log(`entry.png: 1024x1024, ${colors} colours, ${encoded.length} bytes, ${total} stories`);
 }
 
 main();

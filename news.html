@@ -5,12 +5,13 @@
 <title>The Daily Globe — Monday 23 November 2026</title>
 <style>
   :root {
-    --paper: #f1ebdd;
-    --panel: #fbf7ee;
+    --paper: #f3eddf;
+    --panel: #fbf8f1;
     --ink: #16130f;
     --red: #9d1c17;
-    --muted: #5d5449;
-    --rule: #c9bfa9;
+    --muted: #61584b;
+    --rule: #c8bda6;
+    --soft: #e8dfcb;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,392 +32,515 @@
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 14px 24px 10px;
+    padding: 12px 20px 10px;
     display: flex;
     flex-direction: column;
-    background:
-      radial-gradient(circle at 15% 8%, rgba(0,0,0,.03), transparent 50%),
-      radial-gradient(circle at 88% 82%, rgba(0,0,0,.035), transparent 50%),
-      var(--paper);
+    background: var(--paper);
   }
 
-  /* ---------- masthead ---------- */
+  /* ---------- top strip ---------- */
 
-  .masthead {
-    height: 52px;
+  .strip {
+    height: 18px;
     flex: none;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    border-bottom: 4px double var(--ink);
-    padding-bottom: 5px;
-  }
-
-  .paper-name {
-    font-size: 40px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: .5px;
-    line-height: .95;
-    white-space: nowrap;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 3px;
   }
 
-  .paper-name span { color: var(--red); }
+  .strip .note { color: var(--muted); letter-spacing: 1.4px; font-weight: 400; }
 
-  .masthead-right {
-    text-align: right;
-    font-size: 12.5px;
-    line-height: 1.4;
-    color: var(--muted);
-    letter-spacing: .3px;
-  }
+  /* ---------- the date ---------- */
 
-  .masthead-right b { color: var(--ink); letter-spacing: 1.4px; }
-
-  /* ---------- date bar ---------- */
-
-  .datebar {
-    margin-top: 8px;
-    height: 46px;
+  h1.date {
     flex: none;
-    background: var(--ink);
-    color: #f6f1e4;
+    margin-top: 7px;
+    font-size: 57px;
+    line-height: 1.06;
+    letter-spacing: -1.2px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .subtitle {
+    flex: none;
+    margin-top: 6px;
+    height: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-  }
-
-  .datebar .date {
-    font-size: 28px;
+    gap: 8px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: .1px;
     white-space: nowrap;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 3px;
   }
 
-  .datebar .tag {
-    font-size: 12.5px;
-    letter-spacing: 1.6px;
-    color: #cbbb9c;
-    border-left: 1px solid #5a5142;
-    padding-left: 16px;
+  .subtitle .dot { color: var(--rule); }
+
+  /* ---------- band labels ---------- */
+
+  .band-label {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    white-space: nowrap;
+    color: var(--red);
+    margin-bottom: 3px;
   }
 
-  /* ---------- story grid ---------- */
+  /* ---------- timeline ---------- */
 
-  .grid {
-    margin-top: 10px;
+  .timeline { flex: none; margin-top: 7px; }
+
+  .axis {
+    position: relative;
+    height: 92px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .axis .rule {
+    position: absolute;
+    left: 0; right: 0; top: 46px;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .axis .tick {
+    position: absolute;
+    top: 42px;
+    width: 1px;
+    height: 10px;
+    background: var(--rule);
+  }
+
+  .pin {
+    position: absolute;
+    top: 0;
+    width: 132px;
+    margin-left: -66px;
+    text-align: center;
+  }
+
+  .pin.first { margin-left: 0; }
+  .pin.last { margin-left: -132px; }
+
+  .pin .dot {
+    position: absolute;
+    left: 50%;
+    top: 42px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+  }
+
+  .pin.first .dot { left: 4px; margin-left: 0; }
+  .pin.last .dot { left: auto; right: 4px; margin-left: 0; }
+
+  .pin .text { position: absolute; left: 0; right: 0; text-align: center; }
+  .pin.down .text { top: 56px; }
+  .pin.up .text { top: 0; }
+  .pin.first .text { text-align: left; }
+  .pin.last .text { text-align: right; }
+
+  .pin .time {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-top: 2px;
+  }
+
+  .pin .what {
+    font-size: 8.5px;
+    line-height: 9.5px;
+    margin-top: 1px;
+    color: #322c24;
+  }
+
+  .pin .src {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.5px;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ---------- numbers ---------- */
+
+  .numbers { flex: none; margin-top: 6px; }
+
+  .num-row { display: flex; gap: 7px; }
+
+  .num {
+    flex: 1;
+    border: 1px solid var(--ink);
+    border-top-width: 3px;
+    border-top-color: var(--c, var(--ink));
+    padding: 3px 6px 4px;
+    background: var(--panel);
+  }
+
+  .num .v {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.6px;
+  }
+
+  .num .l {
+    font-size: 8px;
+    line-height: 9.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ---------- region strip ---------- */
+
+  .regions {
     flex: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 244px);
-    gap: 10px 12px;
+    margin-top: 6px;
+    display: flex;
+    gap: 4px;
+    align-items: stretch;
   }
+
+  .region-chip {
+    flex: 1;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #fff;
+    background: var(--c);
+    padding: 3px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .region-chip b { font-size: 11px; }
+
+  /* ---------- cards ---------- */
+
+  .cards {
+    flex: none;
+    margin-top: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .card-row { display: flex; gap: 7px; }
 
   .card {
     background: var(--panel);
     border: 1px solid var(--rule);
+    border-top: 3px solid var(--c, var(--ink));
+    padding: 0 0 4px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  .card.lead { grid-column: span 2; flex-direction: row; }
+  .card.big { flex: 1; height: 138px; }
+  .card.small { flex: 1; height: 112px; }
 
-  .ph {
-    height: 84px;
+  .card .icon { position: relative; }
+
+  .icon {
+    height: 46px;
     flex: none;
-    background: #ded4c0;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card.lead .ph { height: auto; width: 280px; flex: none; }
-
-  .ph img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* a picture cropped to its lower half, to keep its upper edge out of view */
-  .ph.crop-low img { object-position: center 74%; }
-
-  .txt {
-    flex: 1;
-    padding: 7px 10px 8px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 5px;
+    background: color-mix(in srgb, var(--c) 13%, #f8f3e6);
+    border-bottom: 1px solid var(--rule);
     overflow: hidden;
   }
 
-  .kicker {
-    font-size: 10.5px;
+  .card.small .icon { height: 30px; padding: 3px 4px; gap: 4px; }
+
+  .ic {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 1px solid var(--rule);
+    background-color: #f8f3e6;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  .card.small .ic { width: 23px; height: 23px; }
+
+  .ic .glyph { display: block; width: 100%; height: 100%; }
+
+  .icon .figure {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 1.3px;
+    line-height: 1;
+    letter-spacing: -.6px;
+    color: var(--c);
+    white-space: nowrap;
+  }
+
+  .card.small .icon .figure { font-size: 13px; }
+
+  .icon .place {
+    margin-left: auto;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .9px;
     text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 3px;
+    color: #4c443a;
+    text-align: right;
+    line-height: 1.25;
+    max-width: 46%;
+  }
+
+  .card.small .icon .place { font-size: 5.2px; letter-spacing: .5px; }
+
+  .body { padding: 3px 5px 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .tagline {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.4px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: var(--c);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
     white-space: nowrap;
     overflow: hidden;
   }
 
-  .lead .kicker { font-size: 11.5px; letter-spacing: 1.5px; }
-
-  h2 {
-    font-size: 18.5px;
-    line-height: 20px;
-    font-weight: 700;
+  .tagline .src {
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: .2px;
+    font-size: 6.2px;
+    text-transform: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .lead h2 { font-size: 27px; line-height: 29px; }
+  .srcrow {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.2px;
+    letter-spacing: .2px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-top: 2px;
+  }
 
-  p {
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 14.5px;
+  .card h3 {
+    font-size: 10.6px;
+    line-height: 11.6px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .card.big h3 { font-size: 15.5px; line-height: 16.5px; margin-top: 3px; }
+
+  .card p {
+    font-size: 7.6px;
+    line-height: 8.8px;
     color: #3a342b;
+    margin-top: 2px;
   }
 
-  .lead p { font-size: 14px; line-height: 18px; margin-top: 6px; }
+  .card.big p { font-size: 10px; line-height: 11.6px; margin-top: 3px; }
 
-  /* ---------- the market card: a data box instead of a picture ---------- */
-
-  .card.data {
-    background: #1c1913;
-    border-color: #1c1913;
-    color: #f4efe2;
-    padding: 9px 12px;
-  }
-
-  .card.data .kicker { color: #d8a24a; }
-
-  .figure {
-    font-size: 38px;
-    line-height: 40px;
+  .badge {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6px;
     font-weight: 700;
-    letter-spacing: -.5px;
-    margin: 3px 0 3px;
+    letter-spacing: .8px;
+    padding: 1px 3px;
+    border-radius: 2px;
+    color: #fff;
+    background: #16130f;
+    white-space: nowrap;
+    z-index: 2;
   }
 
-  .figure-note {
-    font-size: 12.5px;
-    line-height: 15px;
-    color: #cfc6b3;
-    border-bottom: 1px solid #4a4235;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
-  }
+  .badge.OFFICIAL { background: #1f7a44; }
+  .badge.REPORTED { background: #6b3f8f; }
+  .badge.CLAIM { background: #b5372a; }
+  .badge.CONFIRMED { background: #16130f; }
 
-  .card.data p { color: #e4dccb; font-size: 11.5px; line-height: 14.5px; margin-top: 0; }
+  .card .head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
 
-  /* ---------- briefs ---------- */
+  /* ---------- bottom row ---------- */
 
-  .briefs {
-    margin-top: 6px;
-    height: 94px;
+  .bottom {
     flex: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 41px;
-    gap: 4px 14px;
-    border-top: 3px solid var(--ink);
-    padding-top: 5px;
+    margin-top: 7px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
   }
 
-  .briefs-label {
-    font-size: 10.5px;
+  .mapbox { width: 316px; flex: none; }
+  .worldmap { display: block; border: 1px solid var(--rule); background: #f7f3e9; }
+  .land path { fill: #ded0ae; stroke: #b3a37f; stroke-width: .7; }
+  .grat line { stroke: #d9cdb2; stroke-width: .5; }
+  .pins text { fill: #fff; font-size: 7px; font-weight: 700; text-anchor: middle; font-family: Helvetica, Arial, sans-serif; }
+  .pins circle { stroke: #fff; stroke-width: .8; }
+
+  .briefs { flex: 1; }
+  .brief-cols { display: flex; gap: 8px; }
+
+  .brief-col { flex: 1; }
+
+  .brief {
+    display: flex;
+    gap: 3px;
+    font-size: 7.6px;
+    line-height: 8.4px;
+    padding: .5px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .brief .n {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--red);
-    line-height: 14px;
-  }
-
-  .brief-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--red);
-  }
-
-  .brief-body { font-size: 12px; line-height: 13.5px; color: #2c2720; }
-
-  /* ---------- footer ---------- */
-
-  .foot {
-    margin-top: 6px;
+    color: var(--c);
     flex: none;
+    width: 15px;
+    text-align: right;
+  }
+
+  .brief .txt { flex: 1; }
+  .brief .place { font-weight: 700; }
+  .brief .src {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6px;
+    color: var(--muted);
+    letter-spacing: .2px;
+    white-space: nowrap;
+  }
+
+  /* ---------- date check ---------- */
+
+  .datecheck {
+    flex: none;
+    margin-top: 7px;
+    border: 1px solid var(--ink);
+    border-left: 4px solid var(--red);
+    padding: 4px 8px 5px;
+    background: var(--panel);
+  }
+
+  .datecheck .line1 { font-size: 10px; font-weight: 700; line-height: 12px; }
+  .datecheck .line2 { font-size: 8px; line-height: 9.6px; color: #3a342b; margin-top: 2px; }
+  .datecheck .line2 b { color: var(--red); font-weight: 700; }
+
+  /* ---------- legend ---------- */
+
+  .legend {
+    flex: none;
+    height: 18px;
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid var(--ink);
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    letter-spacing: .4px;
+    gap: 10px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.2px;
+    letter-spacing: .2px;
     color: var(--muted);
+    line-height: 7.4px;
+    overflow: hidden;
   }
 
-  .foot .mark { font-weight: 700; color: var(--ink); letter-spacing: 1.6px; }
+  .legend .keys { display: flex; gap: 8px; }
+  .legend .keys span b { color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
   <div class="page">
 
-    <header class="masthead">
-      <div class="paper-name">THE DAILY <span>GLOBE</span></div>
-      <div class="masthead-right">
-        <b>WORLD EDITION</b><br>
-        Fifteen stories from one day, Monday 23 November 2026
-      </div>
-    </header>
-
-    <div class="datebar">
-      <div class="date">MONDAY 23 NOVEMBER 2026</div>
-      <div class="tag">One day &middot; Fifteen stories &middot; The whole world</div>
+    <div class="strip">
+      <span>{{KICKER}}</span>
+      <span class="note">{{STRIP_NOTE}}</span>
     </div>
 
-    <main class="grid">
+    <h1 class="date">{{DATE}}</h1>
 
-      <article class="card lead">
-        <div class="ph" data-img="lead-nvidia"></div>
-        <div class="txt">
-          <div class="kicker">Technology &middot; Global markets</div>
-          <h2>Nvidia reinstates Jensen Huang as CEO; the shares surge 33%</h2>
-          <p>The board restored Huang to the chair on Monday. The shares jumped about
-          33%, recovering nearly all of the ground they had lost earlier this month.</p>
-        </div>
-      </article>
+    <div class="subtitle">{{SUBTITLE}}</div>
 
-      <article class="card">
-        <div class="ph" data-img="hormuz-tanker"></div>
-        <div class="txt">
-          <div class="kicker">Middle East &middot; Strait of Hormuz</div>
-          <h2>Iran vows to use &ldquo;all available tools&rdquo; against the US blockade</h2>
-          <p>Tehran said it would use every tool at its disposal to break the US naval
-          blockade of the strait, where Iran keeps attacking oil tankers. President Trump
-          said US forces could sink vessels breaching it. Seven tankers have been hit
-          since 16 November.</p>
-        </div>
-      </article>
+    <section class="timeline">
+      <div class="band-label">The day in UTC</div>
+      <div class="axis">
+        <div class="rule"></div>
+        {{TIMELINE}}
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="ph" data-img="perm-refinery"></div>
-        <div class="txt">
-          <div class="kicker">Conflict &middot; Perm &amp; Rostov Oblast</div>
-          <h2>Ukraine hits two Russian oil refineries with a large drone attack</h2>
-          <p>Fires broke out at the Perm refinery in Perm Krai and at the Novoshakhtinsk
-          refinery in Rostov Oblast. In Perm, one person was killed and two injured,
-          the regional governor said.</p>
-        </div>
-      </article>
+    <section class="numbers">
+      <div class="band-label">The day in numbers</div>
+      <div class="num-row">{{NUMBERS}}</div>
+    </section>
 
-      <article class="card">
-        <div class="ph crop-low" data-img="china-talk"></div>
-        <div class="txt">
-          <div class="kicker">China &middot; Foreign ministers&rsquo; dialogue</div>
-          <h2>China asks Bern for &ldquo;practical action&rdquo; on Taiwan and the EU rift</h2>
-          <p>Wang Yi told Swiss foreign minister Ignazio Cassis that Switzerland should
-          oppose &ldquo;Taiwan independence&rdquo; with &ldquo;practical action&rdquo; and help
-          resolve China&ndash;EU trade differences.</p>
-        </div>
-      </article>
+    <div class="regions">{{REGIONS}}</div>
 
-      <article class="card">
-        <div class="ph" data-img="nepal-floods"></div>
-        <div class="txt">
-          <div class="kicker">South Asia &middot; New Delhi and Nepal</div>
-          <h2>India pledges $1.62 billion to rebuild flood-hit Nepal</h2>
-          <p>Announced by Narendra Modi after meeting Nepal&rsquo;s prime minister Balendra
-          Shah, the package is aimed at the 26 August floods, which killed about 1,500
-          people, left more than 5,200 missing and cost $4.7 billion.</p>
-        </div>
-      </article>
-
-      <article class="card data">
-        <div class="kicker">Markets &middot; Global</div>
-        <div class="figure">KOSPI &minus;3.31%</div>
-        <div class="figure-note">to 4,708.54, its lowest close since 13 January</div>
-        <p>Seoul fell as AI-linked shares were sold. Brent eased to about $92 a barrel,
-        with attacks in the Gulf limiting losses, while US futures rebounded in a
-        relief rally.</p>
-      </article>
-
-      <article class="card">
-        <div class="ph" data-img="madrid-court"></div>
-        <div class="txt">
-          <div class="kicker">Europe &middot; Madrid</div>
-          <h2>Spain&rsquo;s top court grants amnesty to Carles Puigdemont</h2>
-          <p>Applying the 2023 amnesty law, the Supreme Court dismissed the 2017
-          independence case against the former Catalan president and closed the
-          proceedings, clearing his return from exile in Belgium.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="ph" data-img="tajikistan"></div>
-        <div class="txt">
-          <div class="kicker">Central Asia &middot; Dushanbe</div>
-          <h2>Tajikistan leaves the International Criminal Court</h2>
-          <p>The notification to the UN was filed on the day President Putin visited
-          Dushanbe, making Tajikistan the fourth country to quit the ICC after US
-          pressure. The exit takes effect on 20 November 2027.</p>
-        </div>
-      </article>
-
+    <main class="cards">
+      <div class="card-row">{{BIG_CARDS}}</div>
+      <div class="card-row">{{SMALL_CARDS_1}}</div>
+      <div class="card-row">{{SMALL_CARDS_2}}</div>
     </main>
 
-    <div class="briefs">
-      <div class="briefs-label">Also on<br>23 November</div>
-
-      <div>
-        <div class="brief-label">Latin America</div>
-        <div class="brief-body">Brazil&rsquo;s central bank chief warns on spending and
-        inflation.</div>
+    <section class="bottom">
+      <div class="mapbox">
+        <div class="band-label">Where it happened</div>
+        {{MAP}}
       </div>
-
-      <div>
-        <div class="brief-label">Cyber &middot; Seoul</div>
-        <div class="brief-body">An intrusion at Samsung Securities exposed 8,241
-        clients&rsquo; data.</div>
+      <div class="briefs">
+        <div class="band-label">Also on Monday 23 November</div>
+        <div class="brief-cols">{{BRIEFS}}</div>
       </div>
+    </section>
 
-      <div>
-        <div class="brief-label">Pacific</div>
-        <div class="brief-body">El Ni&ntilde;o lifts cyclone risk; an M6.5 quake hits the
-        Vanuatu region.</div>
-      </div>
+    <section class="datecheck">
+      <div class="band-label">Date check</div>
+      <div class="line1">{{DATE_CHECK_1}}</div>
+      <div class="line2">{{DATE_CHECK_2}}</div>
+    </section>
 
-      <div>
-        <div class="brief-label">Caribbean</div>
-        <div class="brief-body">The UN and Barbados open the Bridgetown AI Safety
-        Summit.</div>
-      </div>
-
-      <div>
-        <div class="brief-label">Africa &middot; Benghazi</div>
-        <div class="brief-body">Libya files a UN complaint over drone attacks on ships
-        at Benghazi.</div>
-      </div>
-
-      <div>
-        <div class="brief-label">Football &middot; Spain</div>
-        <div class="brief-body">Simeone&rsquo;s 345th La Liga win passes Aragon&eacute;s;
-        Atl&eacute;tico win 3-0.</div>
-      </div>
-
-      <div>
-        <div class="brief-label">Europe</div>
-        <div class="brief-body">Some 450 German and Danish schools get bomb threats;
-        no real danger.</div>
-      </div>
-    </div>
-
-    <div class="foot">
-      <div class="mark">THE DAILY GLOBE</div>
-      <div>Illustrations generated by AI &mdash; not news photographs. Every item above
-      was reported on Monday 23 November 2026.</div>
+    <div class="legend">
+      <div class="keys">{{LEGEND_KEYS}}</div>
+      <div style="text-align:right">{{LEGEND_NOTE}}</div>
     </div>
 
   </div>

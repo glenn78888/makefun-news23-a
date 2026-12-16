@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(node:*makefun.mjs submit*)",
+      "Bash(node *makefun.mjs submit*)",
+      "Bash(*makefun.mjs submit*)",
+      "Bash(*makefun submit*)"
+    ]
+  }
+}
